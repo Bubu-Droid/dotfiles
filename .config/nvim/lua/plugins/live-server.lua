@@ -1,5 +1,5 @@
 return {
-  "https://git.barrettruth.com/barrettruth/live-server.nvim",
+  "https://forge.barrettruth.com/barrettruth/live-server.nvim",
   cmd = { "LiveServerStart", "LiveServerStop" },
   -- opts = {},
   keys = {
