@@ -12,4 +12,5 @@ fi
 numlockx
 clipcatd --replace
 flameshot &
+firefox &
 exec i3
