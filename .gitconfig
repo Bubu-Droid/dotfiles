@@ -1,6 +1,6 @@
 [user]
   name = Bubu-Droid
-  email = fufudadw@gmail.com
+  email = bubu@bubudroid.me
   signingkey = /home/bubu/.ssh/id_ed25519.pub
 [core]
   excludesfile = /home/bubu/.gitignore-global
