@@ -42,7 +42,7 @@ keymap.set("n", "<leader>sk", check_scrolloff, { desc = "Toggles scroll lock" })
 -- Compile and execute code
 keymap.set("n", "<leader>cr", function()
   local ft = vim.bo.filetype
-  local file = vim.fn.expand("%:t")
+  local file = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t")
   -- local name = vim.fn.expand("%:t:r")
 
   if ft == "c" then
@@ -51,7 +51,7 @@ keymap.set("n", "<leader>cr", function()
   elseif ft == "cpp" then
     -- you should always open the nvim instance from the root of the project
     local project = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
-    vim.cmd("vsplit | terminal cd build/ && cmake .. && cmake --build . && ./src/" .. project)
+    vim.cmd("vsplit | terminal cd build/ && cmake .. && cmake --build . && ./" .. project)
     vim.cmd("startinsert")
   elseif ft == "python" then
     vim.cmd("vsplit | terminal python3 " .. file)
