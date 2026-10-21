@@ -12,13 +12,21 @@ return {
       lua = { "stylua" },
       tex = { "tex-fmt" },
       sh = { "shfmt" },
-      markdown = { "prettier" },
+      markdown = { "rumdl" },
       c = { "clang-format" },
       cpp = { "clang-format" },
+      cmake = { "cmake_format" },
       json = { "prettier" },
       -- r = { "r-styler" },
-      yaml = { "yamlfix" },
-      toml = { "taplo" },
+      yaml = { "yamlfmt" },
+      toml = function(bufnr)
+        local filename = vim.api.nvim_buf_get_name(bufnr)
+        if filename:match("pyproject%.toml$") then
+          return { "pyproject-fmt" }
+        else
+          return { "tombi" }
+        end
+      end,
     },
     format_on_save = {
       lsp_fallback = true,

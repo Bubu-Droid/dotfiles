@@ -15,27 +15,28 @@ return {
       "lua-language-server", -- lua
       "texlab", -- latex
       "bash-language-server", -- bash
-      "marksman", -- markdown
+      "rumdl", -- markdown
       "clangd", -- c and cpp
+      "neocmakelsp", -- cmake
       "jsonls", -- json
       "r-languageserver", -- r
+      "gh-actions-language-server", -- yaml
       "yaml-language-server", -- yaml
-      "taplo", -- toml
+      "tombi", -- toml
 
       -- formatters
-      "prettier", -- web-dev, markdown, json
+      "prettier", -- web-dev, json
       "djlint", -- htmldjango
       "ruff", -- python
-      -- "ruff_format", -- python
-      -- "ruff_fix", -- python
-      -- "ruff_organize_imports", -- python
       "stylua", -- lua
       "tex-fmt", -- latex
       "shfmt", -- bash
       "clang-format", -- c and cpp
+      "cmakelang", -- cmake
       -- "styler", -- r
-      "yamlfix", -- yaml
-      "taplo", -- toml
+      "yamlfmt", -- yaml
+      "tombi", -- toml
+      "pyproject-fmt", -- toml
 
       -- linters
       "htmlhint", -- html
@@ -46,12 +47,12 @@ return {
       -- "selene", -- lua
       -- "chktex", -- latex
       "shellcheck", -- bash
-      "markdownlint", -- markdown
       -- "clangtidy" -- c and cpp
       -- we don't really need a linter for json
       -- "lintr", -- r
       "yamllint", -- yaml
-      -- we don't really need a linter for toml
+      "actionlint", -- yaml
+      "zizmor", -- yaml
     },
   },
 }

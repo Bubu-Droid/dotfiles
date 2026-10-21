@@ -14,7 +14,7 @@ return {
     mason_lspconfig.setup()
 
     -- import cmp-nvim-lsp plugin
-    local cmp_nvim_lsp = require("cmp_nvim_lsp")
+    -- local cmp_nvim_lsp = require("cmp_nvim_lsp")
 
     local keymap = vim.keymap -- for conciseness
 
@@ -104,13 +104,16 @@ return {
     vim.lsp.enable("bashls")
 
     -- LSP for markdown
-    vim.lsp.enable("marksman")
+    vim.lsp.enable("rumdl")
 
     -- LSP for c and cpp
     vim.lsp.config("clangd", {
       cmd = { "clangd", "--clang-tidy" },
     })
     vim.lsp.enable("clangd")
+
+    -- LSP for cmake
+    vim.lsp.enable("neocmakelsp")
 
     -- LSP for json
     vim.lsp.enable("jsonls")
@@ -119,9 +122,28 @@ return {
     vim.lsp.enable("r_language_server")
 
     -- LSP for yaml
+    vim.lsp.config("yamlls", {
+      root_dir = function(bufnr, on_dir)
+        local filename = vim.api.nvim_buf_get_name(bufnr)
+        if not filename:match("%.github/workflows/.*%.ya?ml$") then
+          on_dir(vim.fn.getcwd())
+        end
+      end,
+    })
+
+    vim.lsp.config("gh_actions_ls", {
+      root_dir = function(bufnr, on_dir)
+        local filename = vim.api.nvim_buf_get_name(bufnr)
+        if filename:match("%.github/workflows/.*%.ya?ml$") then
+          on_dir(vim.fn.getcwd())
+        end
+      end,
+    })
+
     vim.lsp.enable("yamlls")
+    vim.lsp.enable("gh_actions_ls")
 
     -- LSP for toml
-    vim.lsp.enable("taplo")
+    vim.lsp.enable("tombi")
   end,
 }
