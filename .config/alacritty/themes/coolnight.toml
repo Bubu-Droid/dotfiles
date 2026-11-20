@@ -3,8 +3,8 @@
 
 # Default colors
 [colors.primary]
-background = '#011423'
-foreground = '#CBE0F0'
+background = "#011423"
+foreground = "#CBE0F0"
 
 # Colors the cursor will use if `custom_cursor_colors` is true
 [colors.cursor]
