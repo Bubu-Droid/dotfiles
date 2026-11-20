@@ -88,6 +88,9 @@ return {
     vim.lsp.enable("cssls")
     vim.lsp.enable("ts_ls")
     vim.lsp.enable("emmet_language_server")
+    vim.lsp.config("djlsp", {
+      filetypes = { "htmldjango" },
+    })
     vim.lsp.enable("djlsp")
 
     -- LSP for python
