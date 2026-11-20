@@ -39,6 +39,7 @@ alias aops="aops.py"
 alias bon="python3 -m bon"
 alias cd="z"
 eval "$(zoxide init zsh)"
+alias ll="ls -la"
 
 export PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:$HOME/bubu-scripts:$HOME/bon/bon:$HOME/.config/polybar/poly-scripts:$HOME/.npm-packages/bin:$HOME/.local/bin/
 export PYTHONPATH="$PYTHONPATH:$HOME/bon"
