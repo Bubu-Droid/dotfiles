@@ -9,6 +9,7 @@ if [ -d "$xinitdir"/xinitrc.d ]; then
   unset f
 fi
 
+xrandr --output HDMI-A-0 --set "Broadcast RGB" "Full"
 numlockx
 clipcatd --replace
 flameshot &
