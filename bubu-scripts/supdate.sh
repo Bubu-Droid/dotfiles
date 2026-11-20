@@ -2,6 +2,7 @@
 
 sudo pacman -Syu
 yay
+uv tool upgrade --all
 echo "Updating locate database..."
 sudo updatedb
 echo "Updating nvim packages..."
