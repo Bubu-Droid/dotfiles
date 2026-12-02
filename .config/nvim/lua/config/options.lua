@@ -23,6 +23,12 @@ opt.number = true
 opt.tabstop = 2 -- 2 spaces for tabs (prettier default)
 opt.shiftwidth = 2 -- 2 spaces for indent width
 opt.expandtab = true -- expand tab to spaces
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "make" },
+  callback = function()
+    vim.opt_local.expandtab = false
+  end,
+}) -- use literal tabs for makefiles
 opt.autoindent = true -- copy indent from current line when starting new one
 
 -- turn off wrapping
@@ -113,8 +119,20 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 -- change tabs to nbsp
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = { "*" },
-  command = [[%s/\t/  /ge]],
+  callback = function()
+    if vim.bo.filetype == "make" then
+      return
+    end
+    vim.cmd([[%s/\t/  /ge]])
+  end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "make" },
+  callback = function()
+    vim.opt_local.expandtab = false
+  end,
+}) -- use literal tabs for makefiles
 
 -- start treesitter for every ftype except some
 local exclude = { alpha = true, tex = true }
