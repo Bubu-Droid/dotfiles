@@ -4,9 +4,9 @@ return {
 
   opts = {
     formatters_by_ft = {
-      html = { "prettier" },
-      css = { "prettier" },
-      javascript = { "prettier" },
+      html = { "prettierd" },
+      css = { "prettierd" },
+      javascript = { "prettierd" },
       htmldjango = { "djlint" },
       python = { "ruff_format", "ruff_fix", "ruff_organize_imports" },
       lua = { "stylua" },
@@ -16,7 +16,7 @@ return {
       c = { "clang-format" },
       cpp = { "clang-format" },
       cmake = { "cmake_format" },
-      json = { "prettier" },
+      json = { "prettierd" },
       -- r = { "r-styler" },
       yaml = { "yamlfmt" },
       toml = function(bufnr)

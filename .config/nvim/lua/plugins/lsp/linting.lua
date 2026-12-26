@@ -6,7 +6,7 @@ return {
     local lint = require("lint")
 
     lint.linters_by_ft = {
-      html = { "htmlhint" },
+      html = { "markuplint" },
       htmldjango = { "djlint" },
       css = { "stylelint" },
       javascript = { "eslint_d" },

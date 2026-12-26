@@ -25,7 +25,7 @@ return {
       "tombi", -- toml
 
       -- formatters
-      "prettier", -- web-dev, json
+      "prettierd", -- web-dev, json
       "djlint", -- htmldjango
       "ruff", -- python
       "stylua", -- lua
@@ -39,7 +39,7 @@ return {
       "pyproject-fmt", -- toml
 
       -- linters
-      "htmlhint", -- html
+      "markuplint", -- html
       "djlint", -- htmldjango
       "stylelint", -- css
       "eslint_d", -- web-dev
