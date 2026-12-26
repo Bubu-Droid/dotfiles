@@ -1,0 +1,47 @@
+snippet mk "inline math" wA
+$${1}$`!p
+if t[2] and t[2][0] not in [',', '.', '?', '-', ' ']:
+  snip.rv = ' '
+else:
+  snip.rv = ''
+`$2
+endsnippet
+
+snippet dm "display math" wA
+\[
+${1:${VISUAL}}
+\]
+$0
+endsnippet
+
+snippet ppp "paragraph block" iA
+<p>
+$0
+</p>
+endsnippet
+
+snippet incode "inline code block" iA
+[code mode=inline]$1[/code]
+endsnippet
+
+snippet dicode "display code block" iA
+[code lang=$1]
+$2
+[/code]
+endsnippet
+
+snippet iii "italic block" iA
+[i]$1[/i]
+endsnippet
+
+snippet bbb "bold block" iA
+[b]$1[/b]
+endsnippet
+
+snippet uuu "underline block" iA
+[u]$1[/u]
+endsnippet
+
+snippet url "URL block" iA
+[url link=$1]$2[/url]
+endsnippet
